@@ -1,5 +1,3 @@
-// ===== CONFIGURAÇÃO: troque pelo WhatsApp da marca =====
-// Formato: 55 + DDD + número, somente dígitos. Ex.: 5511999999999
 const WHATSAPP_DA_MARCA = "5511911749127";
 
 // Ano no rodapé
