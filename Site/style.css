@@ -16,9 +16,12 @@ img{max-width:100%;display:block}
 
 /* topo */
 .topo{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:1rem 5vw;transition:background .3s}
-.topo.rolou{background:rgba(63,16,26,.94);backdrop-filter:blur(6px)}
+.topo::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(63,16,26,.94);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+.topo.rolou::before{opacity:1}
 .marca{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--serif);font-size:1.6rem;letter-spacing:.12em}
-.marca img{height:36px}
+.logo{width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover;background:var(--vinho);border:2px solid var(--rosa);box-shadow:0 0 0 4px rgba(232,104,139,.16),0 8px 22px rgba(0,0,0,.35);transition:transform .4s,box-shadow .4s}
+.marca:hover .logo{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 0 6px rgba(232,104,139,.25),0 10px 26px rgba(0,0,0,.4)}
+.logo-grande{width:96px;height:96px;border-width:3px}
 .inf{width:46px;height:23px;color:var(--rosa)}
 nav{display:flex;align-items:center;gap:1.8rem}
 nav a{text-decoration:none;font-size:.95rem;transition:color .2s}
@@ -32,16 +35,16 @@ nav a:hover{color:var(--rosa)}
 .menu-btn[aria-expanded=true] span:last-child{top:19px;transform:rotate(-45deg)}
 
 /* hero: o infinito é o elemento marcante */
-.hero{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:7rem 5vw 4rem;text-align:center;background:radial-gradient(ellipse at 50% 40%,var(--vinho-claro),var(--vinho) 65%)}
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:7rem 5vw 4rem;text-align:center;background:radial-gradient(ellipse at 50% 40%,var(--vinho-claro),var(--vinho) 65%)}
 .hero-inf{position:absolute;width:min(130vw,1100px);left:50%;top:50%;transform:translate(-50%,-50%);color:var(--rosa);opacity:.9;pointer-events:none}
 .hero-inf use{stroke-dasharray:1;}
 .hero-inf .inf-fundo{opacity:.22}
 .hero-txt{position:relative;max-width:720px}
-.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(3.2rem,11vw,7.5rem);letter-spacing:.22em;line-height:1;padding-left:.22em;animation:entra 1.2s ease both}
+.hero h1{font-family:var(--serif);font-weight:500;--ls:.22em;font-size:clamp(2.4rem,11vw,7.5rem);letter-spacing:var(--ls);line-height:1;padding-left:var(--ls);animation:entra 1.2s ease both}
 .frase{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,3.2vw,2rem);margin:1.6rem 0 1rem;line-height:1.35}
 .sub{max-width:520px;margin:0 auto 2rem;opacity:.85}
 .acoes{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-@keyframes entra{from{opacity:0;letter-spacing:.5em}to{opacity:1;letter-spacing:.22em}}
+@keyframes entra{from{opacity:0;letter-spacing:.5em}to{opacity:1;letter-spacing:var(--ls)}}
 
 /* botões */
 .btn{display:inline-block;background:var(--rosa);color:var(--vinho-escuro);padding:.8rem 1.8rem;border-radius:99px;text-decoration:none;font-weight:500;border:1px solid var(--rosa);cursor:pointer;font-family:var(--sans);font-size:1rem;transition:.25s}
@@ -120,18 +123,57 @@ dialog h3{margin-bottom:.5rem}
 .frase-mini{font-family:var(--serif);font-style:italic;margin-top:1rem;opacity:.85}
 .copy{text-align:center;font-size:.85rem;opacity:.6}
 
-/* revelar ao rolar (apenas a galeria) */
-.galeria .proj{animation:sobe .6s ease both}
-@keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* animação ao rolar (classes aplicadas pelo reveal.js) */
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .reveal.visivel{opacity:1;transform:none}
 
-/* mobile */
+/* ===== responsivo ===== */
+.topo{padding-left:max(5vw,env(safe-area-inset-left));padding-right:max(5vw,env(safe-area-inset-right))}
+
+@media(min-width:1600px){
+  body{font-size:1.15rem}
+  .sec{max-width:1360px}
+  .rodape-grid,.sec-clara>*{max-width:1260px}
+}
+@media(max-width:1024px){
+  .grid-2{gap:2rem}
+  .rodape-grid{grid-template-columns:1fr 1fr}
+  .rodape-grid>div:first-child{grid-column:1/-1}
+  nav{gap:1.2rem}
+}
 @media(max-width:820px){
-  .menu-btn{display:block}
-  nav{position:fixed;inset:0 0 0 30%;background:var(--vinho-escuro);flex-direction:column;justify-content:center;gap:1.6rem;transform:translateX(100%);transition:transform .35s;font-size:1.2rem}
-  nav.aberto{transform:none}
-  .grid-2,.rodape-grid,.form{grid-template-columns:1fr}
+  .menu-btn{display:block;z-index:2}
+  nav{position:fixed;top:0;right:0;bottom:0;z-index:1;width:min(82vw,340px);background:var(--vinho-escuro);flex-direction:column;justify-content:center;align-items:flex-start;gap:1.6rem;padding:5rem 2rem 2rem;overflow-y:auto;font-size:1.2rem;box-shadow:-12px 0 30px rgba(0,0,0,.35);transform:translateX(100%);visibility:hidden;transition:transform .35s,visibility 0s .35s}
+  nav.aberto{transform:none;visibility:visible;transition:transform .35s}
+  body.menu-aberto{overflow:hidden}
+  body.menu-aberto::after{content:"";position:fixed;inset:0;z-index:19;background:rgba(20,4,9,.6)}
+  .grid-2{grid-template-columns:1fr}
   .sec{padding:4.5rem 6vw}
+}
+@media(max-width:600px){
+  .sec{padding:3.8rem 6vw}
+  .marca{font-size:1.3rem}
+  .logo{width:42px;height:42px}
+  .logo-grande{width:84px;height:84px}
+  .acoes .btn{width:100%;text-align:center}
+  .servicos,.galeria,.form,.rodape-grid{grid-template-columns:1fr}
+  .servicos article{padding-right:0}
+  .form .btn{justify-self:stretch}
+  .rodape{padding:3rem 6vw 1.5rem}
+  .rodape-grid{gap:2rem}
+}
+@media(max-width:380px){
+  body{font-size:1rem}
+  .hero h1{--ls:.12em}
+  .topo{padding-top:.8rem;padding-bottom:.8rem}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .hero{min-height:0;padding:6rem 5vw 3rem}
+}
+@media(hover:none){
+  .proj:hover .thumb,.marca:hover .logo{transform:none}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
 }

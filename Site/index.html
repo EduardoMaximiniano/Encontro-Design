@@ -2,20 +2,22 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Encontro Design | Propósitos que se encontram. Memórias que permanecem.</title>
   <meta name="description" content="Encontro Design: videomaker, storymaker, design, identidade visual e social media.">
+  <meta name="theme-color" content="#4A1521">
+  <link rel="icon" href="../Img/logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
 <header class="topo" id="topo">
   <a href="#inicio" class="marca" aria-label="Encontro Design">
-    <!-- TROQUE PELA SUA LOGO: <img src="img/logo.png" alt="Encontro Design"> -->
-    <svg class="inf" viewBox="0 0 120 60" aria-hidden="true"><use href="#infinito"/></svg>
+    <img class="logo" src="../Img/logo.jpeg" alt="Encontro Design" width="48" height="48">
     <span>encontro</span>
   </a>
   <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
@@ -187,9 +189,8 @@ Queremos eternizar memórias, registrar momentos, dar luz a marcas e fazer parte
 <footer class="rodape">
   <div class="rodape-grid">
     <div>
-      <a href="#inicio" class="marca">
-        <!-- TROQUE PELA LOGO: <img src="img/logo.png" alt="Encontro Design"> -->
-        <svg class="inf" viewBox="0 0 120 60" aria-hidden="true"><use href="#infinito"/></svg>
+      <a href="#inicio" class="marca" aria-label="Encontro Design">
+        <img class="logo logo-grande" src="../Img/logo.jpeg" alt="Encontro Design" width="96" height="96" loading="lazy">
         <span>encontro</span>
       </a>
       <p class="frase-mini">Propósitos que se encontram.<br>Memórias que permanecem.</p>
@@ -201,14 +202,15 @@ Queremos eternizar memórias, registrar momentos, dar luz a marcas e fazer parte
     </div>
     <div>
       <h4>Criador do site</h4>
-      <p>Seu Nome</p>
+      <p>Eduardo Maximiniano</p>
       <p><a href="https://instagram.com/edu.mx29" target="_blank" rel="noopener">@edu.mx29</a></p>
-      <p><a href="mailto:seuemail@exemplo.com">maximinianoeduardo3@gmail.com</a></p>
+      <p><a href="mailto:maximinianoeduardo3@gmail.com">maximinianoeduardo3@gmail.com</a></p>
     </div>
   </div>
   <p class="copy">© <span id="ano"></span> Encontro Design. Todos os direitos reservados.</p>
 </footer>
 
 <script src="script.js"></script>
+<script src="reveal.js"></script>
 </body>
 </html>
