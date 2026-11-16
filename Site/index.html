@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encontro Design | Propósitos que se encontram. Memórias que permanecem.</title>
+  <meta name="description" content="Encontro Design: videomaker, storymaker, design, identidade visual e social media.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <a href="#inicio" class="marca" aria-label="Encontro Design">
+    <!-- TROQUE PELA SUA LOGO: <img src="img/logo.png" alt="Encontro Design"> -->
+    <svg class="inf" viewBox="0 0 120 60" aria-hidden="true"><use href="#infinito"/></svg>
+    <span>encontro</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  <nav id="nav">
+    <a href="#sobre">Projeto</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#equipe">Quem somos</a>
+    <a href="#valores">Valores</a>
+    <a href="#contato" class="btn-nav">Solicitar orçamento</a>
+  </nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="infinito" viewBox="0 0 120 60">
+    <path d="M60 30C48 10 14 6 14 30s34 20 46 0c12-20 46-24 46 0s-34 20-46 0Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <svg class="hero-inf" viewBox="0 0 120 60" aria-hidden="true">
+      <use href="#infinito" class="inf-fundo"/>
+    </svg>
+    <div class="hero-txt">
+      <h1>Encontro</h1>
+      <p class="frase">Propósitos que se encontram.<br>Memórias que permanecem.</p>
+      <p class="sub">Videomaker, storymaker, design, identidade visual e social media para marcas e pessoas com algo a dizer.</p>
+      <div class="acoes">
+        <a href="#contato" class="btn">Solicitar orçamento</a>
+        <a href="#portfolio" class="btn btn-vazio">Ver projetos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="sec" id="sobre">
+    <div class="grid-2">
+      <h2>Um projeto feito de encontros</h2>
+      <div class="texto">
+        <p>A Encontro Design nasceu da vontade de unir duas visões criativas em um só projeto. Aqui, cada trabalho começa por uma conversa: entender quem você é, o que quer comunicar e para quem.</p>
+        <p>Somos apaixonadas pelo universo da comunicação e acreditamos no poder que ela tem de conectar pessoas, histórias e sonhos.
+Criamos este espaço para mostrar o verdadeiro significado de um encontro: consigo mesmo, com outras pessoas, com um sonho ou com novas possibilidades.
+Queremos eternizar memórias, registrar momentos, dar luz a marcas e fazer parte da construção de sonhos. Porque todo encontro carrega um propósito, e toda história merece ser eternizada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="sec sec-clara" id="servicos">
+    <h2>O que fazemos</h2>
+    <p class="intro">Cinco frentes que se complementam. Você pode contratar uma delas ou combinar várias.</p>
+    <div class="servicos">
+      <article>
+        <h3>Videomaker</h3>
+        <p>Captação e edição de vídeos para marcas, eventos e redes sociais. (Exemplo de descrição.)</p>
+      </article>
+      <article>
+        <h3>Storymaker</h3>
+        <p>Cobertura de stories e conteúdos do dia a dia, contando a história em tempo real. (Exemplo.)</p>
+      </article>
+      <article>
+        <h3>Design</h3>
+        <p>Peças gráficas, materiais impressos e digitais com cuidado em cada detalhe. (Exemplo.)</p>
+      </article>
+      <article>
+        <h3>Identidade visual</h3>
+        <p>Logo, paleta, tipografia e manual de marca que dão rosto ao seu negócio. (Exemplo.)</p>
+      </article>
+      <article>
+        <h3>Social media</h3>
+        <p>Planejamento, criação e organização de conteúdo para suas redes. (Exemplo.)</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section class="sec" id="portfolio">
+    <h2>Projetos realizados</h2>
+    <p class="intro">Uma seleção do que já criamos. Clique em um projeto para ver os detalhes.</p>
+    <div class="filtros" role="group" aria-label="Filtrar projetos">
+      <button class="filtro ativo" data-filtro="todos">Todos</button>
+      <button class="filtro" data-filtro="video">Vídeo</button>
+      <button class="filtro" data-filtro="identidade">Identidade</button>
+      <button class="filtro" data-filtro="social">Social media</button>
+      <button class="filtro" data-filtro="design">Design</button>
+    </div>
+    <div class="galeria" id="galeria">
+      <!-- Para usar imagem: <img src="img/projeto1.jpg" alt="..."> dentro de .thumb -->
+      <button class="proj" data-cat="video" data-titulo="Nome do projeto 1" data-desc="Descrição de exemplo: cliente, objetivo e resultado do trabalho de vídeo.">
+        <span class="thumb t1"></span><strong>Nome do projeto 1</strong><small>Vídeo</small>
+      </button>
+      <button class="proj" data-cat="identidade" data-titulo="Nome do projeto 2" data-desc="Descrição de exemplo: criação de identidade visual completa para uma marca.">
+        <span class="thumb t2"></span><strong>Nome do projeto 2</strong><small>Identidade visual</small>
+      </button>
+      <button class="proj" data-cat="social" data-titulo="Nome do projeto 3" data-desc="Descrição de exemplo: gestão e criação de conteúdo para redes sociais.">
+        <span class="thumb t3"></span><strong>Nome do projeto 3</strong><small>Social media</small>
+      </button>
+      <button class="proj" data-cat="design" data-titulo="Nome do projeto 4" data-desc="Descrição de exemplo: materiais gráficos para evento.">
+        <span class="thumb t4"></span><strong>Nome do projeto 4</strong><small>Design</small>
+      </button>
+      <button class="proj" data-cat="video" data-titulo="Nome do projeto 5" data-desc="Descrição de exemplo: cobertura em vídeo de um evento.">
+        <span class="thumb t5"></span><strong>Nome do projeto 5</strong><small>Vídeo</small>
+      </button>
+      <button class="proj" data-cat="identidade" data-titulo="Nome do projeto 6" data-desc="Descrição de exemplo: renovação de marca com novo logo e paleta.">
+        <span class="thumb t6"></span><strong>Nome do projeto 6</strong><small>Identidade visual</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section class="sec sec-clara" id="equipe">
+    <h2>Quem somos</h2>
+    <div class="equipe">
+      <article class="pessoa">
+        <div class="foto" aria-label="Foto de Isabely Moreno"><!-- <img src="img/isabely.jpg" alt="Isabely Moreno"> --></div>
+        <h3>Isabely Moreno</h3>
+        <p class="cargo">Função de exemplo</p>
+        <p>Texto de exemplo: conte aqui a trajetória, o estilo e o que a Isabely traz para o projeto.</p>
+      </article>
+      <article class="pessoa">
+        <div class="foto" aria-label="Foto de Emily Nascimento"><!-- <img src="img/emily.jpg" alt="Emily Nascimento"> --></div>
+        <h3>Emily Nascimento</h3>
+        <p class="cargo">Função de exemplo</p>
+        <p>Texto de exemplo: conte aqui a trajetória, o estilo e o que a Emily traz para o projeto.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section class="sec" id="valores">
+    <div class="grid-2">
+      <h2>Valores</h2>
+      <div class="texto">
+        <p>Cada projeto é único, por isso <strong>os valores são conversados e definidos na solicitação</strong>. Você conta o que precisa, nós entendemos o escopo, o prazo e montamos uma proposta sob medida.</p>
+        <a href="#contato" class="btn">Fazer uma solicitação</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="sec sec-clara" id="contato">
+    <h2>Vamos nos encontrar?</h2>
+    <p class="intro">Conte um pouco sobre o que você precisa. Respondemos o quanto antes.</p>
+    <form id="formContato" class="form" novalidate>
+      <label>Nome<input type="text" name="nome" required autocomplete="name"></label>
+      <label>Serviço de interesse
+        <select name="servico">
+          <option>Videomaker</option><option>Storymaker</option><option>Design</option>
+          <option>Identidade visual</option><option>Social media</option><option>Outro / mais de um</option>
+        </select>
+      </label>
+      <label class="larga">Conte sobre o projeto<textarea name="msg" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Enviar solicitação</button>
+      <p class="aviso" id="aviso" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<!-- MODAL -->
+<dialog id="modal">
+  <button class="fechar" id="fechar" aria-label="Fechar">×</button>
+  <div class="thumb t0" id="mThumb"></div>
+  <h3 id="mTitulo"></h3>
+  <p id="mDesc"></p>
+</dialog>
+
+<footer class="rodape">
+  <div class="rodape-grid">
+    <div>
+      <a href="#inicio" class="marca">
+        <!-- TROQUE PELA LOGO: <img src="img/logo.png" alt="Encontro Design"> -->
+        <svg class="inf" viewBox="0 0 120 60" aria-hidden="true"><use href="#infinito"/></svg>
+        <span>encontro</span>
+      </a>
+      <p class="frase-mini">Propósitos que se encontram.<br>Memórias que permanecem.</p>
+    </div>
+    <div>
+      <h4>Contato da marca</h4>
+      <p><a href="https://instagram.com/encontro_.design" target="_blank" rel="noopener">@encontro_.design</a></p>
+      <p><a href="mailto:contato@seudominio.com">contato@seudominio.com</a></p>
+    </div>
+    <div>
+      <h4>Criador do site</h4>
+      <p>Seu Nome</p>
+      <p><a href="https://instagram.com/edu.mx29" target="_blank" rel="noopener">@edu.mx29</a></p>
+      <p><a href="mailto:seuemail@exemplo.com">maximinianoeduardo3@gmail.com</a></p>
+    </div>
+  </div>
+  <p class="copy">© <span id="ano"></span> Encontro Design. Todos os direitos reservados.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
