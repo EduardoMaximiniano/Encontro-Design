@@ -6,7 +6,7 @@
   <title>Encontro Design | Propósitos que se encontram. Memórias que permanecem.</title>
   <meta name="description" content="Encontro Design: videomaker, storymaker, design, identidade visual e social media.">
   <meta name="theme-color" content="#4A1521">
-  <link rel="icon" href="../Img/logo.jpeg">
+  <link rel="icon" href="Img/logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 
 <header class="topo" id="topo">
   <a href="#inicio" class="marca" aria-label="Encontro Design">
-    <img class="logo" src="../Img/logo.jpeg" alt="Encontro Design" width="48" height="48">
+    <img class="logo" src="Img/logo.jpeg" alt="Encontro Design" width="48" height="48">
     <span>encontro</span>
   </a>
   <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
@@ -78,19 +78,19 @@ Queremos eternizar memórias, registrar momentos, dar luz a marcas e fazer parte
       </article>
       <article>
         <h3>Storymaker</h3>
-        <p>Cobertura de stories e conteúdos do dia a dia, contando a história em tempo real. (Exemplo.)</p>
+        <p>Cobertura de stories e conteúdos do dia a dia, contando a história em tempo real.</p>
       </article>
       <article>
         <h3>Design</h3>
-        <p>Peças gráficas, materiais impressos e digitais com cuidado em cada detalhe. (Exemplo.)</p>
+        <p>Peças gráficas, materiais impressos e digitais com cuidado em cada detalhe.</p>
       </article>
       <article>
         <h3>Identidade visual</h3>
-        <p>Logo, paleta, tipografia e manual de marca que dão rosto ao seu negócio. (Exemplo.)</p>
+        <p>Logo, paleta, tipografia e manual de marca que dão rosto ao seu negócio.</p>
       </article>
       <article>
         <h3>Social media</h3>
-        <p>Planejamento, criação e organização de conteúdo para suas redes. (Exemplo.)</p>
+        <p>Planejamento, criação e organização de conteúdo para suas redes.</p>
       </article>
     </div>
   </section>
@@ -98,34 +98,12 @@ Queremos eternizar memórias, registrar momentos, dar luz a marcas e fazer parte
   <!-- PORTFÓLIO -->
   <section class="sec" id="portfolio">
     <h2>Projetos realizados</h2>
-    <p class="intro">Uma seleção do que já criamos. Clique em um projeto para ver os detalhes.</p>
-    <div class="filtros" role="group" aria-label="Filtrar projetos">
-      <button class="filtro ativo" data-filtro="todos">Todos</button>
-      <button class="filtro" data-filtro="video">Vídeo</button>
-      <button class="filtro" data-filtro="identidade">Identidade</button>
-      <button class="filtro" data-filtro="social">Social media</button>
-      <button class="filtro" data-filtro="design">Design</button>
-    </div>
-    <div class="galeria" id="galeria">
-      <!-- Para usar imagem: <img src="img/projeto1.jpg" alt="..."> dentro de .thumb -->
-      <button class="proj" data-cat="video" data-titulo="Nome do projeto 1" data-desc="Descrição de exemplo: cliente, objetivo e resultado do trabalho de vídeo.">
-        <span class="thumb t1"></span><strong>Nome do projeto 1</strong><small>Vídeo</small>
-      </button>
-      <button class="proj" data-cat="identidade" data-titulo="Nome do projeto 2" data-desc="Descrição de exemplo: criação de identidade visual completa para uma marca.">
-        <span class="thumb t2"></span><strong>Nome do projeto 2</strong><small>Identidade visual</small>
-      </button>
-      <button class="proj" data-cat="social" data-titulo="Nome do projeto 3" data-desc="Descrição de exemplo: gestão e criação de conteúdo para redes sociais.">
-        <span class="thumb t3"></span><strong>Nome do projeto 3</strong><small>Social media</small>
-      </button>
-      <button class="proj" data-cat="design" data-titulo="Nome do projeto 4" data-desc="Descrição de exemplo: materiais gráficos para evento.">
-        <span class="thumb t4"></span><strong>Nome do projeto 4</strong><small>Design</small>
-      </button>
-      <button class="proj" data-cat="video" data-titulo="Nome do projeto 5" data-desc="Descrição de exemplo: cobertura em vídeo de um evento.">
-        <span class="thumb t5"></span><strong>Nome do projeto 5</strong><small>Vídeo</small>
-      </button>
-      <button class="proj" data-cat="identidade" data-titulo="Nome do projeto 6" data-desc="Descrição de exemplo: renovação de marca com novo logo e paleta.">
-        <span class="thumb t6"></span><strong>Nome do projeto 6</strong><small>Identidade visual</small>
-      </button>
+    <p class="intro">Uma seleção do que já criamos, em vídeo. Escolha um projeto na lista e clique na capa para assistir no YouTube.</p>
+    <div class="cinema" id="cinema">
+      <div class="tela" id="tela">
+        <div class="tela-vazia" id="telaVazia">Os vídeos aparecem aqui.</div>
+      </div>
+      <div class="fila" id="fila" role="list" aria-label="Lista de vídeos"></div>
     </div>
   </section>
 
@@ -134,13 +112,13 @@ Queremos eternizar memórias, registrar momentos, dar luz a marcas e fazer parte
     <h2>Quem somos</h2>
     <div class="equipe">
       <article class="pessoa">
-        <div class="foto" aria-label="Foto de Isabely Moreno"><!-- <img src="img/isabely.jpg" alt="Isabely Moreno"> --></div>
+        <div class="foto"><img src="Img/isabely.jpg" alt="Isabely Moreno" width="720" height="960" loading="lazy"></div>
         <h3>Isabely Moreno</h3>
         <p class="cargo">Função de exemplo</p>
         <p>Texto de exemplo: conte aqui a trajetória, o estilo e o que a Isabely traz para o projeto.</p>
       </article>
       <article class="pessoa">
-        <div class="foto" aria-label="Foto de Emily Nascimento"><!-- <img src="img/emily.jpg" alt="Emily Nascimento"> --></div>
+        <div class="foto"><img src="Img/emily.jpg" alt="Emily Nascimento" width="720" height="960" loading="lazy"></div>
         <h3>Emily Nascimento</h3>
         <p class="cargo">Função de exemplo</p>
         <p>Texto de exemplo: conte aqui a trajetória, o estilo e o que a Emily traz para o projeto.</p>
@@ -178,19 +156,11 @@ Queremos eternizar memórias, registrar momentos, dar luz a marcas e fazer parte
   </section>
 </main>
 
-<!-- MODAL -->
-<dialog id="modal">
-  <button class="fechar" id="fechar" aria-label="Fechar">×</button>
-  <div class="thumb t0" id="mThumb"></div>
-  <h3 id="mTitulo"></h3>
-  <p id="mDesc"></p>
-</dialog>
-
 <footer class="rodape">
   <div class="rodape-grid">
     <div>
       <a href="#inicio" class="marca" aria-label="Encontro Design">
-        <img class="logo logo-grande" src="../Img/logo.jpeg" alt="Encontro Design" width="96" height="96" loading="lazy">
+        <img class="logo logo-grande" src="Img/logo.jpeg" alt="Encontro Design" width="96" height="96" loading="lazy">
         <span>encontro</span>
       </a>
       <p class="frase-mini">Propósitos que se encontram.<br>Memórias que permanecem.</p>
@@ -198,7 +168,7 @@ Queremos eternizar memórias, registrar momentos, dar luz a marcas e fazer parte
     <div>
       <h4>Contato da marca</h4>
       <p><a href="https://instagram.com/encontro_.design" target="_blank" rel="noopener">@encontro_.design</a></p>
-      <p><a href="mailto:contato@seudominio.com">contato@seudominio.com</a></p>
+      <p><a href="mailto:encontrodesign26@gmail.com">encontrodesign26@gmail.com</a></p>
     </div>
     <div>
       <h4>Criador do site</h4>

@@ -15,8 +15,8 @@
   if (reduz || !("IntersectionObserver" in window)) return;
 
   const alvos = document.querySelectorAll(
-    ".hero-txt > :not(h1), .sec h2, .sec .intro, .texto > *, .filtros, .servicos article, " +
-    ".proj, .pessoa, .form > *, .rodape-grid > div, .copy"
+    ".hero-txt > :not(h1), .sec h2, .sec .intro, .texto > *, .cinema, .servicos article, " +
+    ".pessoa, .form > *, .rodape-grid > div, .copy"
   );
 
   const io = new IntersectionObserver(entradas => {
