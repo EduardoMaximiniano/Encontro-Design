@@ -10,14 +10,17 @@
     if (body.classList.contains("menu-aberto") && !e.target.closest("nav, #menuBtn")) btn.click();
   });
 
-  // Animação de entrada conforme a rolagem
-  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduz || !("IntersectionObserver" in window)) return;
+  // Animação de entrada conforme a rolagem (funciona em PC, tablet e celular).
+  // Em quem pediu "menos movimento" o CSS troca o deslizar por um fade suave.
+  if (!("IntersectionObserver" in window)) return;
 
   const alvos = document.querySelectorAll(
     ".hero-txt > :not(h1), .sec h2, .sec .intro, .texto > *, .cinema, .servicos article, " +
     ".pessoa, .form > *, .rodape-grid > div, .copy"
   );
+
+  // devolve o elemento ao estilo normal (mantém os hovers)
+  const finalizar = el => el.classList.remove("reveal", "visivel");
 
   const io = new IntersectionObserver(entradas => {
     entradas.forEach(en => {
@@ -25,12 +28,22 @@
       const el = en.target;
       io.unobserve(el);
       el.classList.add("visivel");
-      // terminou de aparecer: devolve o elemento ao estilo normal (mantém os hovers)
-      el.addEventListener("transitionend", ev => {
-        if (ev.propertyName === "opacity") el.classList.remove("reveal", "visivel");
-      });
+      // só vale a transição do próprio elemento (as dos filhos também "sobem" até aqui)
+      const fim = ev => {
+        if (ev.target === el && ev.propertyName === "opacity") {
+          el.removeEventListener("transitionend", fim);
+          finalizar(el);
+        }
+      };
+      el.addEventListener("transitionend", fim);
+      // garantia: se o navegador não avisar o fim da transição, encerra sozinho
+      setTimeout(() => finalizar(el), 2500);
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  }, {
+    // limite baixo: elementos altos (textos longos no celular) também disparam
+    threshold: 0.05,
+    rootMargin: "0px"
+  });
 
   alvos.forEach(el => {
     const i = [...el.parentElement.children].indexOf(el);

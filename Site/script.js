@@ -109,7 +109,7 @@ if (VIDEOS.length === 0 && PLAYLIST_ID) {
     b.querySelector("strong").textContent = v.titulo;
     b.addEventListener("click", () => {
       tocar(v, true);
-      if (INCORPORAR && matchMedia("(max-width:820px)").matches) tela.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (INCORPORAR && matchMedia("(max-width:900px)").matches) tela.scrollIntoView({ behavior: "smooth", block: "center" });
     });
     fila.appendChild(b);
   });
